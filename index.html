@@ -1,0 +1,2288 @@
+By Dr. Solomon 
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eka Kotebe Hospital — 25-Year Strategic Plan & Performance Suite</title>
+  <style>
+    /* ============================================================
+       DESIGN TOKENS & THEME SYSTEM (Light / Dark Glassmorphic)
+    ============================================================ */
+    :root {
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-xl: 28px;
+      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+      /* Light Theme Palette */
+      --bg-page: #f0f4f8;
+      --bg-mesh: radial-gradient(at 10% 15%, rgba(16, 185, 129, 0.10) 0px, transparent 50%),
+                 radial-gradient(at 88% 12%, rgba(14, 165, 233, 0.11) 0px, transparent 50%),
+                 radial-gradient(at 50% 90%, rgba(99, 102, 241, 0.08) 0px, transparent 50%);
+      --bg-sidebar: rgba(255, 255, 255, 0.82);
+      --bg-card: rgba(255, 255, 255, 0.78);
+      --bg-card-solid: #ffffff;
+      --bg-subtle: rgba(241, 245, 249, 0.85);
+      --bg-input: rgba(255, 255, 255, 0.9);
+      --border-glass: rgba(255, 255, 255, 0.65);
+      --border-subtle: rgba(15, 23, 42, 0.08);
+      --shadow-card: 0 8px 32px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      --shadow-hover: 0 14px 40px rgba(15, 23, 42, 0.10);
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --accent-primary: #0d9488;      /* Medical Teal */
+      --accent-primary-dark: #0f766e;
+      --accent-primary-soft: rgba(13, 148, 136, 0.12);
+      --accent-secondary: #0284c7;    /* Trust Blue */
+      --accent-secondary-soft: rgba(2, 132, 199, 0.12);
+      --accent-gold: #d97706;         /* Ethiopian Gold */
+      --accent-gold-soft: rgba(217, 119, 6, 0.12);
+      --accent-emerald: #059669;
+      --accent-emerald-soft: rgba(5, 150, 105, 0.12);
+      --accent-rose: #e11d48;
+      --accent-rose-soft: rgba(225, 29, 72, 0.12);
+      --accent-indigo: #4f46e5;
+      --accent-indigo-soft: rgba(79, 70, 229, 0.12);
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-mesh: radial-gradient(at 10% 15%, rgba(20, 184, 166, 0.13) 0px, transparent 50%),
+                 radial-gradient(at 88% 12%, rgba(56, 189, 248, 0.10) 0px, transparent 50%),
+                 radial-gradient(at 50% 90%, rgba(129, 140, 248, 0.08) 0px, transparent 50%);
+      --bg-sidebar: rgba(15, 23, 42, 0.86);
+      --bg-card: rgba(30, 41, 59, 0.72);
+      --bg-card-solid: #1e293b;
+      --bg-subtle: rgba(15, 23, 42, 0.6);
+      --bg-input: rgba(15, 23, 42, 0.85);
+      --border-glass: rgba(255, 255, 255, 0.08);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --shadow-card: 0 10px 36px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --shadow-hover: 0 16px 46px rgba(0, 0, 0, 0.45);
+
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --accent-primary: #2dd4bf;
+      --accent-primary-dark: #14b8a6;
+      --accent-primary-soft: rgba(45, 212, 191, 0.15);
+      --accent-secondary: #38bdf8;
+      --accent-secondary-soft: rgba(56, 189, 248, 0.15);
+      --accent-gold: #fbbf24;
+      --accent-gold-soft: rgba(251, 191, 36, 0.15);
+      --accent-emerald: #34d399;
+      --accent-emerald-soft: rgba(52, 211, 153, 0.15);
+      --accent-rose: #fb7185;
+      --accent-rose-soft: rgba(251, 113, 133, 0.15);
+      --accent-indigo: #818cf8;
+      --accent-indigo-soft: rgba(129, 140, 248, 0.15);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      background-image: var(--bg-mesh);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      line-height: 1.55;
+      min-height: 100vh;
+      min-width: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    /* ============================================================
+       CRITICAL CONTAINMENT FOR HORIZONTAL SCROLLING
+       Ensures flex/grid parents never expand past viewport width
+    ============================================================ */
+    .app-shell,
+    .main-wrapper,
+    .content,
+    .view-section,
+    .sp-layout,
+    #strategicPlanContent,
+    .sp-block,
+    .card {
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    /* ============================================================
+       LAYOUT: SIDEBAR + MAIN WORKSPACE
+    ============================================================ */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      width: 280px;
+      min-width: 280px;
+      background: var(--bg-sidebar);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      z-index: 50;
+      transition: transform var(--transition), width var(--transition);
+      padding: 20px 16px;
+    }
+
+    .sidebar.collapsed { transform: translateX(-100%); }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 6px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 14px;
+    }
+
+    .brand-logo {
+      width: 44px; height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 800; font-size: 16px;
+      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 14px; font-weight: 800; letter-spacing: -0.02em;
+      line-height: 1.2; color: var(--text-primary);
+    }
+    .brand-text p {
+      font-size: 11px; color: var(--text-muted); margin-top: 2px;
+    }
+
+    .search-box {
+      position: relative;
+      margin-bottom: 14px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 10px 12px 10px 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 13px;
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .search-box input:focus {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px var(--accent-primary-soft);
+    }
+    .search-icon {
+      position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+      width: 16px; height: 16px; color: var(--text-muted); pointer-events: none;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .nav-item button {
+      width: 100%;
+      display: flex; align-items: center; gap: 11px;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all var(--transition);
+    }
+    .nav-item button:hover {
+      background: var(--accent-primary-soft);
+      color: var(--accent-primary);
+    }
+    .nav-item button.active {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.28);
+    }
+    .nav-item button svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 12px;
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .main-wrapper {
+      flex: 1;
+      margin-left: 280px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      transition: margin-left var(--transition);
+      width: calc(100% - 280px);
+    }
+    .main-wrapper.expanded {
+      margin-left: 0;
+      width: 100%;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px;
+      padding: 14px 26px;
+      background: var(--bg-sidebar);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .topbar-title h2 { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+    .topbar-title p { font-size: 12px; color: var(--text-muted); }
+
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .icon-btn, .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card-solid);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      text-decoration: none;
+    }
+    .icon-btn { padding: 9px; }
+    .icon-btn:hover, .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent-primary);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #fff; border: none;
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.28);
+    }
+    .btn-primary:hover { opacity: 0.94; color: #fff; }
+    .btn-danger {
+      background: var(--accent-rose-soft); color: var(--accent-rose);
+      border-color: transparent;
+    }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+
+    /* MAIN CONTENT AREA */
+    .content {
+      flex: 1;
+      padding: 24px 26px 40px;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .view-section { display: none; animation: fadeUp 0.3s ease; }
+    .view-section.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* GLASS CARDS */
+    .card {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .card:hover { box-shadow: var(--shadow-hover); }
+
+    .card-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 16px; flex-wrap: wrap;
+    }
+    .card-title { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+    .card-subtitle { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+
+    /* GRIDS */
+    .grid { display: grid; gap: 18px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    /* KPI STAT CARDS */
+    .kpi-card {
+      display: flex; flex-direction: column; gap: 10px;
+      position: relative; overflow: hidden;
+    }
+    .kpi-card::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      opacity: 0.85;
+    }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; }
+    .kpi-label { font-size: 12.5px; font-weight: 600; color: var(--text-muted); }
+    .kpi-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+    }
+    .kpi-value { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; }
+    .kpi-meta { font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; }
+
+    /* BADGES */
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700; white-space: nowrap;
+    }
+    .badge-teal { background: var(--accent-primary-soft); color: var(--accent-primary); }
+    .badge-blue { background: var(--accent-secondary-soft); color: var(--accent-secondary); }
+    .badge-gold { background: var(--accent-gold-soft); color: var(--accent-gold); }
+    .badge-emerald { background: var(--accent-emerald-soft); color: var(--accent-emerald); }
+    .badge-rose { background: var(--accent-rose-soft); color: var(--accent-rose); }
+    .badge-indigo { background: var(--accent-indigo-soft); color: var(--accent-indigo); }
+
+    /* HERO BANNER */
+    .hero-banner {
+      background: linear-gradient(135deg, #0f766e 0%, #0369a1 60%, #1e3a8a 100%);
+      color: #fff;
+      border-radius: var(--radius-xl);
+      padding: 28px 30px;
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(15, 118, 110, 0.25);
+    }
+    .hero-banner::before {
+      content: ''; position: absolute; right: -60px; top: -60px;
+      width: 240px; height: 240px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .hero-eyebrow {
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; opacity: 0.88; margin-bottom: 8px;
+    }
+    .hero-title { font-size: 26px; font-weight: 800; line-height: 1.2; margin-bottom: 8px; }
+    .hero-subtitle { font-size: 14px; opacity: 0.92; max-width: 820px; line-height: 1.6; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .hero-btn {
+      padding: 9px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.16); color: #fff;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      backdrop-filter: blur(8px); transition: all var(--transition);
+    }
+    .hero-btn:hover { background: rgba(255,255,255,0.28); transform: translateY(-1px); }
+    .hero-btn.solid { background: #fff; color: #0f766e; border-color: #fff; }
+
+    /* TABS */
+    .tabs {
+      display: flex; gap: 6px; flex-wrap: wrap;
+      background: var(--bg-subtle); padding: 5px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+    }
+    .tab-btn {
+      padding: 8px 14px; border-radius: 8px; border: none;
+      background: transparent; color: var(--text-secondary);
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: all var(--transition);
+    }
+    .tab-btn.active {
+      background: var(--bg-card-solid);
+      color: var(--accent-primary);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    /* TABLES */
+    .table-wrap { width: 100%; overflow-x: auto; border-radius: var(--radius-sm); }
+    table {
+      width: 100%; border-collapse: collapse; font-size: 13px; text-align: left;
+    }
+    th {
+      background: var(--bg-subtle); color: var(--text-secondary);
+      font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em;
+      padding: 12px 14px; border-bottom: 1px solid var(--border-subtle); white-space: nowrap;
+    }
+    td {
+      padding: 12px 14px; border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-primary); vertical-align: top;
+    }
+    tr:hover td { background: var(--accent-primary-soft); }
+
+    /* PROGRESS BAR */
+    .progress-track {
+      width: 100%; height: 8px; border-radius: 999px;
+      background: var(--bg-subtle); overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      transition: width 0.5s ease;
+    }
+
+    /* FORMS */
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-size: 12.5px; font-weight: 700; color: var(--text-secondary); }
+    .form-control {
+      width: 100%; padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-family: inherit; font-size: 13.5px;
+      outline: none; transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .form-control:focus {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px var(--accent-primary-soft);
+    }
+    textarea.form-control { min-height: 78px; resize: vertical; }
+
+    /* STRATEGIC PLAN TOC */
+    .sp-layout {
+      display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 20px; align-items: start;
+    }
+    .toc-panel {
+      position: sticky; top: 82px;
+    }
+    .toc-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+    .toc-list a {
+      display: block; padding: 8px 10px; border-radius: 8px;
+      color: var(--text-secondary); text-decoration: none;
+      font-size: 12.5px; font-weight: 600; transition: all var(--transition);
+    }
+    .toc-list a:hover { background: var(--accent-primary-soft); color: var(--accent-primary); }
+    .toc-sub { padding-left: 16px !important; font-weight: 500 !important; font-size: 12px !important; }
+
+    .sp-block { margin-bottom: 22px; scroll-margin-top: 90px; }
+    .sp-block h3 {
+      font-size: 18px; font-weight: 800; color: var(--accent-primary);
+      margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
+    }
+    .sp-block h4 { font-size: 15px; font-weight: 700; margin: 14px 0 8px; color: var(--text-primary); }
+    .sp-block p, .sp-block li { font-size: 13.8px; color: var(--text-secondary); line-height: 1.65; }
+    .sp-block ul { padding-left: 20px; margin: 8px 0; display: flex; flex-direction: column; gap: 6px; }
+
+    /* HORIZONTAL SCROLLING FLASHCARD STRIPS (FIXED) */
+    .hscroll-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0 18px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+    .hscroll-track {
+      display: flex !important;
+      flex-direction: row !important;
+      flex-wrap: nowrap !important;
+      gap: 16px;
+      overflow-x: auto !important;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+      padding: 12px 4px 18px 4px;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      cursor: grab;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent-primary) var(--bg-subtle);
+    }
+    .hscroll-track:active { cursor: grabbing; }
+    .hscroll-track::-webkit-scrollbar { height: 7px; }
+    .hscroll-track::-webkit-scrollbar-track {
+      background: var(--bg-subtle);
+      border-radius: 999px;
+    }
+    .hscroll-track::-webkit-scrollbar-thumb {
+      background: var(--accent-primary);
+      border-radius: 999px;
+    }
+    .hscroll-track > .promise-item {
+      flex: 0 0 290px !important;
+      width: 290px;
+      min-width: 290px;
+      max-width: 320px;
+      scroll-snap-align: start;
+      box-sizing: border-box;
+      user-select: none;
+    }
+    .hscroll-btn {
+      flex: 0 0 auto;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card-solid);
+      color: var(--accent-primary);
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+      transition: all var(--transition);
+      z-index: 2;
+    }
+    .hscroll-btn:hover {
+      background: var(--accent-primary);
+      color: #fff;
+      transform: scale(1.06);
+    }
+    @media (max-width: 640px) {
+      .hscroll-btn { display: none; }
+    }
+
+    /* CHARTS (PURE SVG/CSS) */
+    .bar-chart { display: flex; flex-direction: column; gap: 12px; }
+    .bar-row { display: flex; flex-direction: column; gap: 5px; }
+    .bar-row-top { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; }
+    .svg-chart-wrap { width: 100%; overflow-x: auto; }
+
+    /* TOAST MESSAGE BOX (No alert/confirm) */
+    .toast-container {
+      position: fixed; bottom: 24px; right: 24px; z-index: 999;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .toast {
+      background: var(--bg-card-solid); color: var(--text-primary);
+      border-left: 4px solid var(--accent-primary);
+      padding: 12px 16px; border-radius: var(--radius-sm);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.2);
+      font-size: 13px; font-weight: 600;
+      animation: fadeUp 0.25s ease;
+    }
+
+    /* FOOTER */
+    .app-footer {
+      text-align: center; padding: 18px 24px;
+      font-size: 12.5px; color: var(--text-muted);
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-sidebar);
+      margin-top: auto;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1080px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sp-layout { grid-template-columns: 1fr; }
+      .toc-panel { position: static; }
+    }
+    @media (max-width: 820px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); box-shadow: 0 0 40px rgba(0,0,0,0.35); }
+      .main-wrapper { margin-left: 0; width: 100%; }
+      .grid-2, .grid-3, .grid-4, .grid-6, .form-grid { grid-template-columns: 1fr; }
+      .topbar { padding: 12px 16px; }
+      .content { padding: 16px 14px 32px; }
+      .hero-title { font-size: 21px; }
+    }
+
+    /* PRINT / PDF REPORT STYLES */
+    .print-only-header { display: none; }
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .sidebar, .topbar, .no-print, .toast-container, .hero-actions { display: none !important; }
+      .main-wrapper { margin-left: 0 !important; width: 100% !important; }
+      .content { padding: 0 !important; max-width: 100% !important; }
+      .card {
+        box-shadow: none !important; border: 1px solid #cbd5e1 !important;
+        break-inside: avoid; background: #fff !important; margin-bottom: 14px;
+      }
+      .print-only-header {
+        display: block !important; text-align: center;
+        border-bottom: 2px solid #0f766e; padding-bottom: 12px; margin-bottom: 18px;
+      }
+      .view-section { display: none !important; }
+      .view-section.print-target { display: block !important; }
+      .app-footer { border-top: 1px solid #94a3b8; background: #fff !important; margin-top: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ============================================================
+         COLLAPSIBLE SIDEBAR NAVIGATION
+    ============================================================ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-box">
+        <div class="brand-logo">EKH</div>
+        <div class="brand-text">
+          <h1>Eka Kotebe Hospital</h1>
+          <p>Staff Rep. Committee · 2026–2050</p>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="globalSearch" placeholder="Search plan, KPI, section..." oninput="handleGlobalSearch(this.value)" />
+      </div>
+
+      <ul class="nav-list" id="navList">
+        <li class="nav-item">
+          <button class="active" data-view="dashboard" onclick="switchView('dashboard')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+            <span>Performance Dashboard</span>
+          </button>
+        </li>
+        <li class="nav-item">
+          <button data-view="strategic-plan" onclick="switchView('strategic-plan')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            <span>25-Year Strategic Plan</span>
+          </button>
+        </li>
+        <li class="nav-item">
+          <button data-view="annual-plan" onclick="switchView('annual-plan')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            <span>2019 EFY Annual Plan</span>
+          </button>
+        </li>
+        <li class="nav-item">
+          <button data-view="data-entry" onclick="switchView('data-entry')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+            <span>Performance Data Entry</span>
+          </button>
+        </li>
+        <li class="nav-item">
+          <button data-view="export-center" onclick="switchView('export-center')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Export & Reporting Center</span>
+          </button>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span>Local Storage Active</span>
+          <span class="badge badge-emerald" id="storageBadge">Saved</span>
+        </div>
+        <div>Horizon: 2026–2050 · Medemer Aligned</div>
+      </div>
+    </aside>
+
+    <!-- ============================================================
+         MAIN WORKSPACE
+    ============================================================ -->
+    <div class="main-wrapper" id="mainWrapper">
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn" id="sidebarToggle" onclick="toggleSidebar()" title="Toggle Navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+          <div class="topbar-title">
+            <h2 id="viewHeading">Performance Summary Dashboard</h2>
+            <p id="viewSubheading">Eka Kotebe Hospital Staff Representative Committee · Addis Ababa, Ethiopia</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" onclick="toggleTheme()" id="themeToggle" title="Toggle Dark/Light Mode">🌙</button>
+          <button class="btn btn-sm" onclick="exportToExcel()">📥 Excel</button>
+          <button class="btn btn-primary btn-sm" onclick="printPDFReport()">🖨 PDF Report</button>
+        </div>
+      </header>
+
+      <!-- CONTENT -->
+      <main class="content">
+        <!-- Print-Only Executive Header -->
+        <div class="print-only-header">
+          <h1 style="font-size:20px; color:#0f766e; margin-bottom:4px;">EKA KOTEBE HOSPITAL — ADDIS ABABA, ETHIOPIA</h1>
+          <h2 style="font-size:15px; color:#1e293b; margin-bottom:4px;">Staff Representative Committee · 25-Year Strategic Plan (2026–2050)</h2>
+          <p style="font-size:12px; color:#475569;">Performance & Annual Operational Report · Grounded in Ethiopia's Medemer Grand Strategy</p>
+          <p id="printDate" style="font-size:11px; color:#64748b; margin-top:4px;"></p>
+        </div>
+
+        <!-- ============================================================
+             VIEW 1: PERFORMANCE SUMMARY DASHBOARD
+        ============================================================ -->
+        <section id="view-dashboard" class="view-section active print-target">
+          <div class="hero-banner">
+            <div class="hero-eyebrow">Kisutnet (ክሱትነት) · 2026–2050 Strategic Horizon</div>
+            <h2 class="hero-title">Workforce Unity, Institutional Capability & Generational Continuity</h2>
+            <p class="hero-subtitle">
+              Executive Performance Suite tracking Eka Kotebe Hospital Staff Representative Committee's 25-Year Strategic Goals (SG1–SG5), Annual Operational Plan (2026/2027), monthly/quarterly KPIs, welfare reserves, and staff promise audits.
+            </p>
+            <div class="hero-actions">
+              <button class="hero-btn solid" onclick="switchView('data-entry')">+ Log Performance Data</button>
+              <button class="hero-btn" onclick="switchView('annual-plan')">View Annual Plan</button>
+              <button class="hero-btn" onclick="switchView('strategic-plan')">Read Full Strategic Plan</button>
+              <button class="hero-btn" onclick="exportToExcel()">Export Excel (.xls)</button>
+            </div>
+          </div>
+
+          <!-- KPI SUMMARY CARDS -->
+          <div class="grid grid-6" style="margin-bottom:20px;" id="dashboardKpiCards">
+            <!-- Populated dynamically via JS -->
+          </div>
+
+          <!-- CHARTS ROW -->
+          <div class="grid grid-2" style="margin-bottom:20px;">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Progress Across Strategic Goals (SG1–SG5)</h3>
+                  <p class="card-subtitle">Weighted achievement % calculated from logged KPI actuals</p>
+                </div>
+                <span class="badge badge-teal">Live Sync</span>
+              </div>
+              <div class="bar-chart" id="sgProgressBars"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Overall Readiness & Quarterly Performance</h3>
+                  <p class="card-subtitle">Annual Plan Q1–Q4 target completion overview</p>
+                </div>
+                <span class="badge badge-blue">2026/27</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:20px; flex-wrap:wrap; justify-content:space-around;">
+                <div id="overallRadialChart"></div>
+                <div id="quarterlyBarChart" style="flex:1; min-width:220px;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MONTHLY TREND SVG CHART -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Monthly Execution Trend (M1–M12)</h3>
+                <p class="card-subtitle">Toggle between Gregorian (Jan–Dec) and Ethiopian Fiscal Calendar (Hamle–Sene)</p>
+              </div>
+              <div class="tabs">
+                <button class="tab-btn active" id="calGregorian" onclick="setCalendarMode('gregorian')">Jan–Dec</button>
+                <button class="tab-btn" id="calEthiopian" onclick="setCalendarMode('ethiopian')">Hamle–Sene</button>
+              </div>
+            </div>
+            <div class="svg-chart-wrap" id="monthlyTrendSvg"></div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             VIEW 2: 25-YEAR STRATEGIC PLAN (FULL CONTENT & TOC)
+        ============================================================ -->
+        <section id="view-strategic-plan" class="view-section">
+          <div class="card" style="margin-bottom:20px; background: linear-gradient(135deg, var(--accent-primary-soft), var(--accent-secondary-soft));">
+            <div style="text-align:center; padding:8px;">
+              <div class="badge badge-teal" style="margin-bottom:8px;">EKA KOTEBE HOSPITAL · ADDIS ABABA, ETHIOPIA</div>
+              <h2 style="font-size:24px; font-weight:800; margin-bottom:6px;">25-Year Strategic Plan — Staff Representative Committee</h2>
+              <p style="font-size:14px; font-weight:600; color:var(--text-secondary);">Grounded in Ethiopia's Medemer Grand Strategy (2025–2050)</p>
+              <p style="font-size:13px; color:var(--text-muted); margin-top:4px;">Building Workforce Unity, Institutional Capability, Holistic Welfare & Generational Continuity (Horizon: 2026–2050)</p>
+            </div>
+          </div>
+
+          <div class="sp-layout">
+            <!-- Interactive Table of Contents -->
+            <div class="card toc-panel">
+              <h3 class="card-title" style="margin-bottom:10px;">Table of Contents</h3>
+              <ul class="toc-list">
+                <li><a href="#sp-prop">Strategic Proposition: Kisutnet</a></li>
+                <li><a href="#sp-1">1. Strategic Foundation & Core Philosophy</a></li>
+                <li><a href="#sp-1-values" class="toc-sub">• Vision, Mission & Core Values</a></li>
+                <li><a href="#sp-2">2. Input & Conversion Architecture</a></li>
+                <li><a href="#sp-2a" class="toc-sub">• A. 3C Operating Logic</a></li>
+                <li><a href="#sp-2b" class="toc-sub">• B. KEFA Capability Prerequisite</a></li>
+                <li><a href="#sp-2c" class="toc-sub">• C. Conversion Architecture Table</a></li>
+                <li><a href="#sp-3">3. Output Architecture: Goals & Milestones</a></li>
+                <li><a href="#sp-3a" class="toc-sub">• A. Five Cumulative Goals (SG1–SG5)</a></li>
+                <li><a href="#sp-3b" class="toc-sub">• B. Phased 25-Year Trajectory</a></li>
+                <li><a href="#sp-3c" class="toc-sub">• C. The Staff Promise (7 Commitments)</a></li>
+                <li><a href="#sp-4">4. Execution, Feedback & Boundaries</a></li>
+                <li><a href="#sp-4a" class="toc-sub">• A. Ground · Grow · Galvanize</a></li>
+                <li><a href="#sp-4b" class="toc-sub">• B. Review & Feedback Loop</a></li>
+                <li><a href="#sp-4c" class="toc-sub">• C. Protected Exchange</a></li>
+              </ul>
+            </div>
+
+            <!-- Full Strategic Plan Content -->
+            <div id="strategicPlanContent">
+              <div class="card sp-block searchable-item" id="sp-prop">
+                <h3>Strategic Proposition: From Fragmented Effort to Kisutnet (ክሱትነት)</h3>
+                <p>
+                  The Eka Kotebe Hospital Staff Representative Committee acts as an institutional bridge—converting the scattered individual efforts, grievances, and clinical expertise of staff across all departments, service units, and case teams into <strong>Kisutnet</strong> (realization through integration). Across the 25-year horizon (2026–2050), the Committee transforms passive observation into active institutional ownership, ensuring every generation of healthcare workers inherits a stronger, safer, and more dignified workplace.
+                </p>
+              </div>
+
+              <div class="card sp-block searchable-item" id="sp-1">
+                <h3>1. Strategic Foundation & Core Philosophy</h3>
+                <p>
+                  As Ethiopia advances toward its 2050 civilizational horizon, public healthcare institutions must overcome internal fragmentation by organizing human capability around a shared purpose. Eka Kotebe Hospital's greatest strategic asset is its diverse workforce across every department, service unit, and case team. Guided by the organizing philosophy of <strong>Medemer</strong>, the Staff Representative Committee unites clinical, diagnostic, administrative, and operational staff into a coherent whole greater than the sum of its parts.
+                </p>
+                <div class="grid grid-2" style="margin-top:14px;" id="sp-1-values">
+                  <div class="promise-item">
+                    <strong>Vision (2050 Horizon)</strong>
+                    <span>To cultivate a united, dignified, competent, and resilient hospital workforce where every staff member acts as an active owner of patient care and institutional excellence, handing forward a stronger institution to the next generation.</span>
+                  </div>
+                  <div class="promise-item">
+                    <strong>Mission</strong>
+                    <span>To organize the diverse contributions of Eka Kotebe Hospital staff across all departments, service units, and case teams into coherent institutional capability through fair representation, constructive dialogue, continuous learning, and disciplined stewardship.</span>
+                  </div>
+                </div>
+                <h4>Core Values (Adapted from the Medemer Grand Strategy)</h4>
+                <ul>
+                  <li><strong>Staff Unity (National Unity):</strong> Integrating all clinical departments, diagnostic service units, administrative offices, and case teams into one cohesive hospital team without erasing distinct professional roles.</li>
+                  <li><strong>Honor & Dignity to Staff (Honor to Citizens):</strong> Safeguarding the physical safety, psychosocial well-being, fair compensation, and professional respect of every employee as an end in themselves.</li>
+                  <li><strong>Productive Contribution:</strong> Ensuring every staff member has clear pathways for skill advancement, clinical innovation, research, and quality patient care.</li>
+                  <li><strong>Voice & Freedom:</strong> Protecting open, constructive, and non-retaliatory channels for staff expression, feedback, and participation in hospital governance.</li>
+                </ul>
+              </div>
+
+              <div class="card sp-block searchable-item" id="sp-2">
+                <h3>2. Input & Conversion Architecture</h3>
+
+                <h4 id="sp-2a">A. The 3C Operating Logic: Convene · Convert · Compound</h4>
+                <div class="hscroll-wrapper">
+                  <button type="button" class="hscroll-btn" aria-label="Scroll left" onclick="scrollCardStrip(this, -320)">◀</button>
+                  <div class="hscroll-track">
+                    <div class="promise-item">
+                      <strong>Convene</strong>
+                      <span>Bring together elected representatives replace unit silos with shared institutional purpose.</span>
+                    </div>
+                    <div class="promise-item">
+                      <strong>Convert</strong>
+                      <span>Channel frontline staff insights, welfare needs, and professional expertise into formal policies, joint management-staff compacts, and clinical workflow improvements.</span>
+                    </div>
+                    <div class="promise-item">
+                      <strong>Compound (Makabet - ማካበት)</strong>
+                      <span>Institutionalize lessons learned, financial reserves, and governance standards so improvements in staff welfare and hospital operations accumulate across committee election cycles rather than restarting from zero.</span>
+                    </div>
+                  </div>
+                  <button type="button" class="hscroll-btn" aria-label="Scroll right" onclick="scrollCardStrip(this, 320)">▶</button>
+                </div>
+
+                <h4 id="sp-2b">B. KEFA Committee Capability Prerequisite</h4>
+                <p>Strategic ambition fails when it exceeds institutional capacity. Before advancing major initiatives, the Committee maintains four core capacities that operate as a single capability test:</p>
+                <div class="hscroll-wrapper">
+                  <button type="button" class="hscroll-btn" aria-label="Scroll left" onclick="scrollCardStrip(this, -320)">◀</button>
+                  <div class="hscroll-track">
+                    <div class="promise-item">
+                      <span class="badge badge-teal" style="margin-bottom:6px;">Knowledge</span>
+                      <strong>Sees & Learns</strong>
+                      <span>Maintain longitudinal data on staff workload, shift equity, attrition, burnout indicators, and occupational safety across all service units.</span>
+                    </div>
+                    <div class="promise-item">
+                      <span class="badge badge-blue" style="margin-bottom:6px;">Execution</span>
+                      <strong>Delivers</strong>
+                      <span>Translate committee resolutions and general assembly mandates into verifiable, time-bound actions with Hospital Executive Management.</span>
+                    </div>
+                    <div class="promise-item">
+                      <span class="badge badge-gold" style="margin-bottom:6px;">Fiscal</span>
+                      <strong>Sustains</strong>
+                      <span>Manage staff cooperative funds (mutual-aid Idir and savings/credit Iqub/SACCO structures) with strict transparency, independent audits, and sustainable growth (Weret).</span>
+                    </div>
+                    <div class="promise-item">
+                      <span class="badge badge-indigo" style="margin-bottom:6px;">Adaptive</span>
+                      <strong>Corrects</strong>
+                      <span>Adjust representation, advocacy, and emergency support mechanisms rapidly during public health surges, hospital expansion, or policy reforms.</span>
+                    </div>
+                  </div>
+                  <button type="button" class="hscroll-btn" aria-label="Scroll right" onclick="scrollCardStrip(this, 320)">▶</button>
+                </div>
+
+                <h4 id="sp-2c">C. Conversion Architecture: Grand Models, Power Vectors & Disciplines</h4>
+                <div class="hscroll-wrapper">
+                  <button type="button" class="hscroll-btn" aria-label="Scroll left" onclick="scrollCardStrip(this, -320)">◀</button>
+                  <div class="hscroll-track">
+                    <div class="promise-item">
+                      <span class="badge badge-teal" style="margin-bottom:6px;">Stabilizing Core</span>
+                      <strong>M6: Reconciliation</strong>
+                      <span><em>Trauma · Truth · Trust:</em> Establish a structured, non-punitive mediation and grievance desk (Shimgelina) to resolve workplace disputes, burnout trauma, and friction early.</span>
+                    </div>
+                    <div class="promise-item">
+                      <span class="badge badge-blue" style="margin-bottom:6px;">Formation</span>
+                      <strong>M7: Cultivation</strong>
+                      <span><em>Idea · Individual · Institution:</em> Champion CME, peer mentorship, and digital health literacy pipelines so staff skills advance alongside hospital modernization.</span>
+                    </div>
+                    <div class="promise-item">
+                      <span class="badge badge-blue" style="margin-bottom:6px;">Formation</span>
+                      <strong>M8: Continuity</strong>
+                      <span><em>Receive · Renew · Relay:</em> Maintain digital archives, SOPs, and knowledge-transfer protocols so veteran expertise passes cleanly to incoming staff cohorts.</span>
+                    </div>
+                    <div class="promise-item">
+                      <span class="badge badge-indigo" style="margin-bottom:6px;">Flourishing</span>
+                      <strong>M12: Governance</strong>
+                      <span><em>Enable · Empower · Evidence:</em> Replace informal complaints with quarterly evidence-based staff climate surveys and joint working committees.</span>
+                    </div>
+                    <div class="promise-item">
+                      <span class="badge badge-indigo" style="margin-bottom:6px;">Flourishing</span>
+                      <strong>M14: Stewardship</strong>
+                      <span><em>Hold · Honor · Hand On:</em> Enforce rule-bound elections, term limits, and documented handover files (Gadaa-inspired) outlasting individual leaders.</span>
+                    </div>
+                    <div class="promise-item">
+                      <span class="badge badge-teal" style="margin-bottom:6px;">Stabilizing Core</span>
+                      <strong>M15: Resilience</strong>
+                      <span><em>Prepare · Prevail · Prosper:</em> Institutionalize emergency staff protection, psychosocial counseling, PPE reserves, and surge-staffing frameworks.</span>
+                    </div>
+                    <div class="promise-item">
+                      <span class="badge badge-gold" style="margin-bottom:6px;">Power Vectors</span>
+                      <strong>PV1: Legitimacy & PV3: Spirit</strong>
+                      <span>Ensure equitable representation across all departments and case teams while nurturing solidarity, ethical conscience, and mutual aid (Debo).</span>
+                    </div>
+                    <div class="promise-item">
+                      <span class="badge badge-emerald" style="margin-bottom:6px;">Operating Discipline</span>
+                      <strong>D3: Track · Tell · Trust</strong>
+                      <span>Publish quarterly public scorecards tracking open vs. resolved staff issues, management commitments, and audited welfare fund balances.</span>
+                    </div>
+                  </div>
+                  <button type="button" class="hscroll-btn" aria-label="Scroll right" onclick="scrollCardStrip(this, 320)">▶</button>
+                </div>
+              </div>
+
+              <div class="card sp-block searchable-item" id="sp-3">
+                <h3>3. Output Architecture: 25-Year Goals & Phased Milestones (2026–2050)</h3>
+
+                <h4 id="sp-3a">A. The Five Cumulative Strategic Goals</h4>
+                <div class="hscroll-wrapper">
+                  <button type="button" class="hscroll-btn" aria-label="Scroll left" onclick="scrollCardStrip(this, -320)">◀</button>
+                  <div class="hscroll-track">
+                    <div class="promise-item">
+                      <span class="badge badge-teal" style="margin-bottom:6px;">SG1</span>
+                      <strong>Stabilize the Foundation</strong>
+                      <span>Restore trust, workplace safety, and transparent dialogue.<br/><br/>• 80%+ satisfaction (2030) → 95%+ (2050)<br/>• 100% disputes resolved ≤14 days<br/>• Zero unaddressed PPE stockouts</span>
+                    </div>
+                    <div class="promise-item">
+                      <span class="badge badge-blue" style="margin-bottom:6px;">SG2</span>
+                      <strong>Form the Workforce</strong>
+                      <span>Cultivate clinical excellence, ethical leadership, and inclusive representation.<br/><br/>• 50%+ women & support units in leadership (2030)<br/>• 100% new hires mentored (2035)<br/>• Pipelines institutionalized (2040)</span>
+                    </div>
+                    <div class="promise-item">
+                      <span class="badge badge-gold" style="margin-bottom:6px;">SG3</span>
+                      <strong>Produce Shared Welfare & Value</strong>
+                      <span>Strengthen economic well-being and cooperative assets (Weret & Makabet).<br/><br/>• SACCO/Idir 85%+ (2030) → 95%+ (2040)<br/>• Housing, health top-ups & childcare (2040)<br/>• Lower preventable turnover</span>
+                    </div>
+                    <div class="promise-item">
+                      <span class="badge badge-indigo" style="margin-bottom:6px;">SG4</span>
+                      <strong>Govern with Excellence</strong>
+                      <span>Institutionalize digital feedback, transparency, and evidence-based advocacy.<br/><br/>• Digital portal live (2030) → integrated (2040)<br/>• 100% on-time quarterly audits<br/>• Binding MoU renewed each phase</span>
+                    </div>
+                    <div class="promise-item">
+                      <span class="badge badge-emerald" style="margin-bottom:6px;">SG5</span>
+                      <strong>Endure as an Institution</strong>
+                      <span>Ensure committee continuity, memory, and resilience across generations.<br/><br/>• 100% peaceful electoral transitions<br/>• Permanent burnout-prevention center<br/>• National model by 2050</span>
+                    </div>
+                  </div>
+                  <button type="button" class="hscroll-btn" aria-label="Scroll right" onclick="scrollCardStrip(this, 320)">▶</button>
+                </div>
+
+                <h4 id="sp-3b">B. Phased 25-Year Trajectory (Capability-Gated Progression)</h4>
+                <div class="hscroll-wrapper">
+                  <button type="button" class="hscroll-btn" aria-label="Scroll left" onclick="scrollCardStrip(this, -320)">◀</button>
+                  <div class="hscroll-track">
+                    <div class="promise-item">
+                      <span class="badge badge-teal" style="margin-bottom:6px;">Phase I (2026–2030)</span>
+                      <strong>Found · Fortify · Forward</strong>
+                      <span>Ratify the Committee Charter and Management–Staff Compact; resolve urgent welfare, duty-roster, and occupational safety bottlenecks; establish transparent Idir/SACCO governance and digital issue tracking.</span>
+                    </div>
+                    <div class="promise-item">
+                      <span class="badge badge-blue" style="margin-bottom:6px;">Phase II (2031–2040)</span>
+                      <strong>Produce · Integrate · Scale</strong>
+                      <span>Compound cooperative welfare capital into durable staff assets (housing initiatives, continuing education endowments, childcare); integrate staff representatives into hospital quality-improvement, clinical governance, and budget-planning committees.</span>
+                    </div>
+                    <div class="promise-item">
+                      <span class="badge badge-gold" style="margin-bottom:6px;">Phase III (2041–2050)</span>
+                      <strong>Lead · Entrust · Endure</strong>
+                      <span>Institutionalize seamless generational handover so the Committee functions independently of individual personalities, positioning Eka Kotebe Hospital as a premier national and regional benchmark for healthcare worker dignity and resilience.</span>
+                    </div>
+                  </div>
+                  <button type="button" class="hscroll-btn" aria-label="Scroll right" onclick="scrollCardStrip(this, 320)">▶</button>
+                </div>
+
+                <h4 id="sp-3c">C. The Staff Promise (The Human Test)</h4>
+                <p>Every policy, budget, and committee resolution across 2026–2050 must pass the human test by demonstrably improving daily staff experience across seven commitments:</p>
+                <div class="hscroll-wrapper">
+                  <button type="button" class="hscroll-btn" aria-label="Scroll left" onclick="scrollCardStrip(this, -320)">◀</button>
+                  <div class="hscroll-track">
+                    <div class="promise-item"><strong>1. Dignity</strong><span>Every worker—from senior specialists to cleaners, porters, and security staff—is served with respect and free from administrative humiliation.</span></div>
+                    <div class="promise-item"><strong>2. Identity</strong><span>Fair, transparent recognition of professional credentials, roles, and contributions across all departments, service units, and case teams.</span></div>
+                    <div class="promise-item"><strong>3. Services</strong><span>Predictable, quality access to staff healthcare, transport, cafeteria, duty-room facilities, and HR services.</span></div>
+                    <div class="promise-item"><strong>4. Security</strong><span>Physical and legal protection from workplace violence, infection hazards, and arbitrary administrative action.</span></div>
+                    <div class="promise-item"><strong>5. Growth & Enterprise</strong><span>Clear pathways for career progression, specialty training, research grants, and cooperative financial empowerment.</span></div>
+                    <div class="promise-item"><strong>6. Mobility</strong><span>Fair shift rotation, cross-departmental learning, and transparent transfer or promotion opportunities.</span></div>
+                    <div class="promise-item"><strong>7. Trust</strong><span>Rules applied impartially, management commitments tracked publicly, and institutional failures corrected visibly.</span></div>
+                  </div>
+                  <button type="button" class="hscroll-btn" aria-label="Scroll right" onclick="scrollCardStrip(this, 320)">▶</button>
+                </div>
+                    <div class="promise-item">
+                      <strong>Convert</strong>
+                      <span>Channel frontline staff insights, welfare needs, and professional expertise into formal policies, joint management-staff compacts, and clinical workflow improvements.</span>
+                    </div>
+                    <div class="promise-item">
+                      <strong>Compound (Makabet - ማካበት)</strong>
+                      <span>Institutionalize lessons learned, financial reserves, and governance standards so improvements in staff welfare and hospital operations accumulate across committee election cycles rather than restarting from zero.</span>
+                    </div>
+                  </div>
+                  <button type="button" class="h-scroll-btn" aria-label="Scroll right" onclick="scrollCardStrip(this, 320)">▶</button>
+                </div>
+
+                <h4 id="sp-2b">B. KEFA Committee Capability Prerequisite</h4>
+                <p>Strategic ambition fails when it exceeds institutional capacity. Before advancing major initiatives, the Committee maintains four core capacities that operate as a single capability test:</p>
+                <ul>
+                  <li><strong>Knowledge Capacity (Sees & Learns):</strong> Maintain longitudinal data on staff workload, shift equity, attrition, burnout indicators, and occupational safety across all service units.</li>
+                  <li><strong>Execution Capacity (Delivers):</strong> Translate committee resolutions and general assembly mandates into verifiable, time-bound actions with Hospital Executive Management.</li>
+                  <li><strong>Fiscal Capacity (Sustains):</strong> Manage staff cooperative funds (mutual-aid Idir and savings/credit Iqub/SACCO structures) with strict transparency, independent audits, and sustainable growth (Weret).</li>
+                  <li><strong>Adaptive Capacity (Corrects):</strong> Adjust representation, advocacy, and emergency support mechanisms rapidly during public health surges, hospital expansion, or policy reforms.</li>
+                </ul>
+
+                <h4 id="sp-2c">C. Conversion Architecture: Grand Models, Power Vectors & Disciplines</h4>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Architectural Element</th>
+                        <th>Strategic Logic</th>
+                        <th>Application to Eka Kotebe Hospital Staff Committee</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>M6: Reconciliation</strong><br/><span class="badge badge-teal">Trauma · Truth · Trust</span></td>
+                        <td>Stabilizing Core</td>
+                        <td>Establish a structured, non-punitive mediation and grievance desk (modeled on Shimgelina) to resolve workplace disputes, burnout trauma, and management-staff friction early.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>M7: Cultivation</strong><br/><span class="badge badge-blue">Idea · Individual · Institution</span></td>
+                        <td>Formation</td>
+                        <td>Champion continuous medical education (CME), peer mentorship, and digital health literacy pipelines so staff skills advance alongside hospital modernization.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>M8: Continuity</strong><br/><span class="badge badge-blue">Receive · Renew · Relay</span></td>
+                        <td>Formation</td>
+                        <td>Maintain digital archives, standard operating procedures, and structured knowledge-transfer protocols so veteran expertise is passed cleanly to incoming staff cohorts.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>M12: Governance</strong><br/><span class="badge badge-indigo">Enable · Empower · Evidence</span></td>
+                        <td>Flourishing</td>
+                        <td>Replace informal complaints with quarterly evidence-based staff climate surveys and joint management-staff working committees with clear decision mandates.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>M14: Stewardship</strong><br/><span class="badge badge-indigo">Hold · Honor · Hand On</span></td>
+                        <td>Flourishing</td>
+                        <td>Enforce rule-bound elections, term limits, and documented handover files (inspired by Gadaa) so institutional memory outlasts individual committee leaders.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>M15: Resilience</strong><br/><span class="badge badge-teal">Prepare · Prevail · Prosper</span></td>
+                        <td>Stabilizing Core</td>
+                        <td>Institutionalize emergency staff protection protocols, psychosocial counseling, occupational safety reserves (PPE/infection control), and surge-staffing frameworks.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>PV1: Legitimacy & PV3: Spirit</strong></td>
+                        <td>Power Vectors</td>
+                        <td>Ensure equitable representation across all departments, service units, and case teams (preventing factional capture) while nurturing solidarity, ethical conscience, and mutual aid (Debo).</td>
+                      </tr>
+                      <tr>
+                        <td><strong>D3: Track · Tell · Trust</strong></td>
+                        <td>Operating Discipline</td>
+                        <td>Publish quarterly public scorecards tracking open vs. resolved staff issues, management commitments, and audited welfare fund balances.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="card sp-block searchable-item" id="sp-3">
+                <h3>3. Output Architecture: 25-Year Goals & Phased Milestones (2026–2050)</h3>
+
+                <h4 id="sp-3a">A. The Five Cumulative Strategic Goals</h4>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Strategic Goal</th>
+                        <th>25-Year Intent for Eka Kotebe Hospital</th>
+                        <th>Long-Horizon KPIs (2030 → 2040 → 2050)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>SG1: Stabilize the Foundation</strong></td>
+                        <td>Restore trust, workplace safety, and transparent dialogue between staff and hospital leadership.</td>
+                        <td>• 80%+ staff satisfaction with representation by 2030; 95%+ sustained by 2050.<br/>• 100% of workplace disputes addressed within 14 days via formal mediation.<br/>• Zero unaddressed occupational safety or PPE stockout incidents.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>SG2: Form the Workforce</strong></td>
+                        <td>Cultivate clinical excellence, ethical leadership, and inclusive representation across all departments and service units.</td>
+                        <td>• 50%+ representation of women and underrepresented support service units in committee leadership by 2030.<br/>• 100% of new hires onboarded via structured peer mentorship by 2035.<br/>• Intergenerational clinical and leadership pipelines institutionalized by 2040.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>SG3: Produce Shared Welfare & Value</strong></td>
+                        <td>Strengthen staff economic well-being, productivity, and cooperative assets (Weret & Makabet).</td>
+                        <td>• Staff-owned SACCO (Iqub) and mutual-aid fund (Idir) reaching 85%+ participation by 2030 and 95%+ by 2040.<br/>• Long-term staff housing schemes, health coverage top-ups, and childcare facilities operational by 2040.<br/>• Sustained reduction in preventable staff turnover and absenteeism.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>SG4: Govern with Excellence</strong></td>
+                        <td>Institutionalize digital feedback tools, transparent reporting, and evidence-based advocacy.</td>
+                        <td>• Digital staff portal and issue-tracking system live by 2030; integrated with hospital digital HR/clinical systems by 2040.<br/>• 100% on-time publication of quarterly financial and activity audits.<br/>• Binding Management–Staff Memorandum of Understanding renewed every phase.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>SG5: Endure as an Institution</strong></td>
+                        <td>Ensure committee continuity, institutional memory, and resilience across generations of staff.</td>
+                        <td>• 100% peaceful, rule-bound electoral transitions with standardized handover archives across 2026–2050.<br/>• Permanent psychosocial support and burnout-prevention center institutionalized.<br/>• Eka Kotebe Hospital recognized as a national model for workforce governance by 2050.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <h4 id="sp-3b">B. Phased 25-Year Trajectory (Capability-Gated Progression)</h4>
+                <div class="h-scroll-wrapper">
+                  <button type="button" class="h-scroll-btn" aria-label="Scroll left" onclick="scrollCardStrip(this, -320)">◀</button>
+                  <div class="h-scroll-track">
+                    <div class="promise-item">
+                      <span class="badge badge-teal" style="margin-bottom:6px;">Phase I (2026–2030)</span>
+                      <strong>Found · Fortify · Forward</strong>
+                      <span>Ratify the Committee Charter and Management–Staff Compact; resolve urgent welfare, duty-roster, and occupational safety bottlenecks; establish transparent Idir/SACCO governance and digital issue tracking.</span>
+                    </div>
+                    <div class="promise-item">
+                      <span class="badge badge-blue" style="margin-bottom:6px;">Phase II (2031–2040)</span>
+                      <strong>Produce · Integrate · Scale</strong>
+                      <span>Compound cooperative welfare capital into durable staff assets (housing initiatives, continuing education endowments, childcare); integrate staff representatives into hospital quality-improvement, clinical governance, and budget-planning committees.</span>
+                    </div>
+                    <div class="promise-item">
+                      <span class="badge badge-gold" style="margin-bottom:6px;">Phase III (2041–2050)</span>
+                      <strong>Lead · Entrust · Endure</strong>
+                      <span>Institutionalize seamless generational handover so the Committee functions independently of individual personalities, positioning Eka Kotebe Hospital as a premier national and regional benchmark for healthcare worker dignity and resilience.</span>
+                    </div>
+                  </div>
+                  <button type="button" class="h-scroll-btn" aria-label="Scroll right" onclick="scrollCardStrip(this, 320)">▶</button>
+                </div>
+
+                <h4 id="sp-3c">C. The Staff Promise (The Human Test)</h4>
+                <p>Every policy, budget, and committee resolution across 2026–2050 must pass the human test by demonstrably improving daily staff experience across seven commitments:</p>
+                <div class="h-scroll-wrapper">
+                  <button type="button" class="h-scroll-btn" aria-label="Scroll left" onclick="scrollCardStrip(this, -320)">◀</button>
+                  <div class="h-scroll-track">
+                    <div class="promise-item"><strong>1. Dignity</strong><span>Every worker—from senior specialists to cleaners, porters, and security staff—is served with respect and free from administrative humiliation.</span></div>
+                    <div class="promise-item"><strong>2. Identity</strong><span>Fair, transparent recognition of professional credentials, roles, and contributions across all departments, service units, and case teams.</span></div>
+                    <div class="promise-item"><strong>3. Services</strong><span>Predictable, quality access to staff healthcare, transport, cafeteria, duty-room facilities, and HR services.</span></div>
+                    <div class="promise-item"><strong>4. Security</strong><span>Physical and legal protection from workplace violence, infection hazards, and arbitrary administrative action.</span></div>
+                    <div class="promise-item"><strong>5. Growth & Enterprise</strong><span>Clear pathways for career progression, specialty training, research grants, and cooperative financial empowerment.</span></div>
+                    <div class="promise-item"><strong>6. Mobility</strong><span>Fair shift rotation, cross-departmental learning, and transparent transfer or promotion opportunities.</span></div>
+                    <div class="promise-item"><strong>7. Trust</strong><span>Rules applied impartially, management commitments tracked publicly, and institutional failures corrected visibly.</span></div>
+                  </div>
+                  <button type="button" class="h-scroll-btn" aria-label="Scroll right" onclick="scrollCardStrip(this, 320)">▶</button>
+                </div>
+              </div>
+
+              <div class="card sp-block searchable-item" id="sp-4">
+                <h3>4. Execution, Feedback & Boundary Architecture</h3>
+
+                <h4 id="sp-4a">A. Implementation Sequence: Ground · Grow · Galvanize</h4>
+                <ul>
+                  <li><strong>Ground:</strong> Prioritize foundational rules first—ratify the Committee Charter, formalize authority and data-sharing compacts with Hospital Executive Management, and audit baseline staff grievances and welfare funds.</li>
+                  <li><strong>Grow:</strong> Advance interdependent systems together—connect departmental and case-team sub-committees, digital feedback portals, cooperative savings schemes, and continuous professional development programs.</li>
+                  <li><strong>Galvanize:</strong> Mobilize staff-led clinical innovation, operational research, and community health outreach so employees actively co-create hospital excellence.</li>
+                </ul>
+
+                <h4 id="sp-4b">B. Performance Review & Feedback Loop (Measure · Diagnose · Decide · Correct · Learn)</h4>
+                <ul>
+                  <li><strong>Monthly Operational Review:</strong> Department, service unit, and case team representatives audit duty rosters, supply/PPE availability, and safety bottlenecks, escalating urgent fixes to hospital administration.</li>
+                  <li><strong>Quarterly General Assembly & Scorecard:</strong> Publish the Committee Scorecard detailing resolved vs. pending grievances, management compact compliance, and audited welfare fund balances.</li>
+                  <li><strong>Annual Staff Promise Audit:</strong> Conduct an anonymous hospital-wide staff climate survey to diagnose systemic pain points and recalibrate annual priorities without altering long-term strategic direction.</li>
+                  <li><strong>Five-Year Gate Reviews (2030, 2035, 2040, 2045, 2050):</strong> Evaluate phase maturity against gate conditions, update constitutional bylaws, and execute formal generational handover audits.</li>
+                </ul>
+
+                <h4 id="sp-4c">C. Boundary Architecture: Protected Exchange (Protect · Exchange · Select · Sense)</h4>
+                <ul>
+                  <li><strong>Protect:</strong> Safeguard the Committee's independence, staff personal data privacy, and core mandate from external politicization or administrative capture.</li>
+                  <li><strong>Exchange:</strong> Cultivate constructive partnerships with the Ministry of Health, Addis Ababa Health Bureau, professional medical and nursing associations, academic institutions, and development partners to bring training, research, and welfare resources to Eka Kotebe Hospital.</li>
+                  <li><strong>Select & Sense:</strong> Assess external engagements to ensure they build enduring internal staff capability rather than dependency, while scanning national health-sector and civil-service policy shifts early to advocate proactively for staff interests.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             VIEW 3: 2019 EFY ANNUAL PLAN (FULL TRANSLATION & BREAKDOWNS)
+        ============================================================ -->
+        <section id="view-annual-plan" class="view-section">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">2019 EFY Staff Representative Committee Annual Plan</h3>
+                <p class="card-subtitle">Complete English translation of the 2019 Ethiopian Fiscal Year Plan aligned with Strategic Goals SG1–SG5</p>
+              </div>
+              <div class="tabs">
+                <button class="tab-btn active" onclick="setAnnualTab('overview', this)">1–3. Overview & Context</button>
+                <button class="tab-btn" onclick="setAnnualTab('strategy', this)">4–6. Focus, Stakeholders & Map</button>
+                <button class="tab-btn" onclick="setAnnualTab('kpis', this)">7–8. KPIs & Action Plan</button>
+                <button class="tab-btn" onclick="setAnnualTab('risks', this)">9–11. Risks, M&amp;E &amp; Actions</button>
+                <button class="tab-btn" onclick="setAnnualTab('physical', this)">12. Quarterly Physical Plan</button>
+                <button class="tab-btn" onclick="setAnnualTab('monthly', this)">Monthly (M1–M12)</button>
+              </div>
+            </div>
+            <div id="annualPlanContainer"></div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             VIEW 4: PERFORMANCE DATA ENTRY MODULE
+        ============================================================ -->
+        <section id="view-data-entry" class="view-section">
+          <div class="card" style="margin-bottom:20px;">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title" id="entryFormTitle">Log Performance Data Entry</h3>
+                <p class="card-subtitle">Updates Dashboard charts, Annual Plan actuals, and saves automatically to localStorage</p>
+              </div>
+              <button class="btn btn-sm" id="cancelEditBtn" style="display:none;" onclick="resetEntryForm()">Cancel Edit</button>
+            </div>
+            <form id="performanceForm" onsubmit="savePerformanceEntry(event)">
+              <input type="hidden" id="editEntryId" />
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="entryGoal">Strategic Goal (SG1–SG5)</label>
+                  <select id="entryGoal" class="form-control" required onchange="populateKpiDropdown(this.value)">
+                    <option value="SG1">SG1: Stabilize the Foundation</option>
+                    <option value="SG2">SG2: Form the Workforce</option>
+                    <option value="SG3">SG3: Produce Shared Welfare & Value</option>
+                    <option value="SG4">SG4: Govern with Excellence</option>
+                    <option value="SG5">SG5: Endure as an Institution</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="entryKpi">KPI Indicator</label>
+                  <select id="entryKpi" class="form-control" required onchange="autofillTarget(this.value)"></select>
+                </div>
+                <div class="form-group">
+                  <label for="entryQuarter">Reporting Quarter</label>
+                  <select id="entryQuarter" class="form-control" required>
+                    <option value="Q1">Q1 (Hamle–Meskerem / Jul–Sep)</option>
+                    <option value="Q2">Q2 (Tikimt–Tahsas / Oct–Dec)</option>
+                    <option value="Q3">Q3 (Tir–Megabit / Jan–Mar)</option>
+                    <option value="Q4">Q4 (Miyazya–Sene / Apr–Jun)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="entryMonth">Reporting Month</label>
+                  <select id="entryMonth" class="form-control" required></select>
+                </div>
+                <div class="form-group">
+                  <label for="entryTarget">Target Value</label>
+                  <input type="number" step="any" id="entryTarget" class="form-control" required oninput="previewAchievement()" />
+                </div>
+                <div class="form-group">
+                  <label for="entryActual">Actual Value Achieved</label>
+                  <input type="number" step="any" id="entryActual" class="form-control" required oninput="previewAchievement()" />
+                </div>
+                <div class="form-group full">
+                  <div style="display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:10px; background:var(--bg-subtle);">
+                    <span style="font-size:12.5px; font-weight:700; color:var(--text-secondary);">Auto-Calculated Achievement:</span>
+                    <strong id="previewPct" style="font-size:16px; color:var(--accent-primary);">0%</strong>
+                    <span id="previewStatusBadge" class="badge badge-teal">Pending</span>
+                  </div>
+                </div>
+                <div class="form-group full">
+                  <label for="entryRemarks">Narrative / Remarks</label>
+                  <textarea id="entryRemarks" class="form-control" placeholder="Summarize evidence, departmental feedback, or key outputs..."></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="entryChallenges">Challenges Encountered</label>
+                  <textarea id="entryChallenges" class="form-control" placeholder="Note bottlenecks, PPE gaps, or staffing issues..."></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="entryAction">Corrective Action Plan</label>
+                  <textarea id="entryAction" class="form-control" placeholder="Next steps, owner, and deadline..."></textarea>
+                </div>
+              </div>
+              <div style="margin-top:16px; display:flex; gap:10px; justify-content:flex-end;">
+                <button type="button" class="btn" onclick="resetEntryForm()">Clear</button>
+                <button type="submit" class="btn btn-primary">💾 Save Performance Entry</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Logged Performance Entries</h3>
+                <p class="card-subtitle">All entries persisted locally in your browser</p>
+              </div>
+              <span class="badge badge-teal" id="entryCountBadge">0 Entries</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Period</th>
+                    <th>Goal</th>
+                    <th>KPI Indicator</th>
+                    <th>Actual / Target</th>
+                    <th>% Achieved</th>
+                    <th>Status</th>
+                    <th>Remarks & Action</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="entriesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================
+             VIEW 5: EXPORT & REPORTING CENTER
+        ============================================================ -->
+        <section id="view-export-center" class="view-section">
+          <div class="grid grid-3" style="margin-bottom:20px;">
+            <div class="card">
+              <div class="kpi-icon" style="background:var(--accent-emerald-soft); color:var(--accent-emerald); margin-bottom:12px;">📊</div>
+              <h3 class="card-title">Export to Excel (.xls)</h3>
+              <p class="card-subtitle" style="margin:8px 0 16px;">Downloads a formatted Excel-compatible spreadsheet containing the Annual Plan, Quarterly targets, and all logged Performance Data Entries.</p>
+              <button class="btn btn-primary" style="width:100%;" onclick="exportToExcel()">Download Excel (.xls)</button>
+            </div>
+            <div class="card">
+              <div class="kpi-icon" style="background:var(--accent-secondary-soft); color:var(--accent-secondary); margin-bottom:12px;">📄</div>
+              <h3 class="card-title">Export to CSV (.csv)</h3>
+              <p class="card-subtitle" style="margin:8px 0 16px;">Clean comma-separated values export of all performance data entries for analysis in external BI tools or Google Sheets.</p>
+              <button class="btn" style="width:100%;" onclick="exportToCSV()">Download CSV (.csv)</button>
+            </div>
+            <div class="card">
+              <div class="kpi-icon" style="background:var(--accent-indigo-soft); color:var(--accent-indigo); margin-bottom:12px;">🖨</div>
+              <h3 class="card-title">Export PDF Report</h3>
+              <p class="card-subtitle" style="margin:8px 0 16px;">Opens an executive print-ready layout with official hospital header, KPI summary, charts, and approval sign-off block.</p>
+              <button class="btn btn-primary" style="width:100%;" onclick="printPDFReport()">Generate PDF Report</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Local Data Backup, Restore & Reset</h3>
+                <p class="card-subtitle">All data is stored offline in your browser's localStorage</p>
+              </div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+              <button class="btn" onclick="exportJSONBackup()">⬇ Export JSON Backup</button>
+              <label class="btn" style="cursor:pointer;">
+                ⬆ Import JSON Backup
+                <input type="file" accept=".json" style="display:none;" onchange="importJSONBackup(event)" />
+              </label>
+              <button class="btn btn-danger" onclick="resetDemoData()">↺ Reset to Default Sample Data</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <strong>Eka Kotebe Hospital — Staff Representative Committee</strong> | Solomon Abebe (MD, MPH/RH)
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    /* ============================================================
+       DATA MODEL: 2019 EFY ANNUAL PLAN KPIs (MAPPED TO SG1–SG5)
+    ============================================================ */
+    const STORAGE_KEY = 'ekh_strategic_plan_suite_v2_2019efy';
+
+    const ANNUAL_KPIS = [
+      { id: 'KPI-1', goal: 'SG1', name: 'Grievance Resolution Rate', unit: '%', baseline: 80, target: 90, q: [90, 90, 90, 90] },
+      { id: 'KPI-2', goal: 'SG1', name: 'Management Consultation Forums', unit: 'Meetings', baseline: 2, target: 4, q: [1, 2, 3, 4] },
+      { id: 'KPI-3', goal: 'SG2', name: 'Staff General Assemblies', unit: 'Assemblies', baseline: 1, target: 2, q: [0, 1, 1, 2] },
+      { id: 'KPI-4', goal: 'SG3', name: 'Staff Satisfaction Rate', unit: '%', baseline: 72, target: 85, q: [76, 79, 82, 85] },
+      { id: 'KPI-5', goal: 'SG3', name: 'Benefits & Salary Improvement Study', unit: 'Documents', baseline: 0, target: 1, q: [0, 1, 1, 1] },
+      { id: 'KPI-6', goal: 'SG2', name: 'Awareness & Capacity-Building Trainings', unit: 'Trainings', baseline: 0, target: 2, q: [0, 1, 1, 2] }
+    ];
+
+    const MONTHLY_MILESTONES = [
+      { m: 1, g: 'Jul', e: 'Hamle', focus: 'Ratify 2019 EFY Annual Plan & Grievance Log Setup', kpi: 'KPI-1' },
+      { m: 2, g: 'Aug', e: 'Nehase', focus: 'Grievance Resolution Audit & Benefits Data Gathering', kpi: 'KPI-1, KPI-5' },
+      { m: 3, g: 'Sep', e: 'Meskerem', focus: 'Q1 Management Consultation Forum (#1) & Q1 Report', kpi: 'KPI-2, KPI-1' },
+      { m: 4, g: 'Oct', e: 'Tikimt', focus: 'Draft Benefits & Salary Improvement Study', kpi: 'KPI-5' },
+      { m: 5, g: 'Nov', e: 'Hidar', focus: 'Legal & Rights-Awareness Training (#1)', kpi: 'KPI-6' },
+      { m: 6, g: 'Dec', e: 'Tahsas', focus: 'Q2 Management Forum (#2), General Assembly (#1) & Submit Study', kpi: 'KPI-2, KPI-3, KPI-5' },
+      { m: 7, g: 'Jan', e: 'Tir', focus: 'Mid-Year Plan Review & Corrective Actions', kpi: 'KPI-1, KPI-4' },
+      { m: 8, g: 'Feb', e: 'Yekatit', focus: 'Benchmarking / Experience-Sharing Visit', kpi: 'KPI-6' },
+      { m: 9, g: 'Mar', e: 'Megabit', focus: 'Q3 Management Consultation Forum (#3) & Q3 Report', kpi: 'KPI-2, KPI-1' },
+      { m: 10, g: 'Apr', e: 'Miyazya', focus: 'Staff Satisfaction Survey Wave', kpi: 'KPI-4' },
+      { m: 11, g: 'May', e: 'Ginbot', focus: 'Legal & Rights-Awareness Training (#2)', kpi: 'KPI-6' },
+      { m: 12, g: 'Jun', e: 'Sene', focus: 'Q4 Management Forum (#4), General Assembly (#2) & Annual Audit', kpi: 'KPI-2, KPI-3, KPI-4' }
+    ];
+
+    const DEFAULT_ENTRIES = [
+      { id: 'E1', goal: 'SG1', kpiId: 'KPI-1', quarter: 'Q1', month: 'M3', target: 90, actual: 90, remarks: 'Registered grievances tracked and resolved on time with management follow-up.', challenges: 'Occasional response delays from busy clinical units.', action: 'Escalate overdue cases in monthly internal review.' },
+      { id: 'E2', goal: 'SG1', kpiId: 'KPI-2', quarter: 'Q1', month: 'M3', target: 1, actual: 1, remarks: 'Q1 consultation forum held with senior hospital leadership.', challenges: 'Scheduling conflicts.', action: 'Lock quarterly meeting dates one month in advance.' },
+      { id: 'E3', goal: 'SG2', kpiId: 'KPI-3', quarter: 'Q2', month: 'M6', target: 1, actual: 1, remarks: 'Semi-annual Staff General Assembly convened successfully.', challenges: 'Limited meeting hall capacity.', action: 'Use phased shifts or outdoor tent for wider participation.' },
+      { id: 'E4', goal: 'SG3', kpiId: 'KPI-4', quarter: 'Q2', month: 'M6', target: 79, actual: 81, remarks: 'Mid-year pulse survey showed improved staff satisfaction.', challenges: 'Economic inflation pressure on staff morale.', action: 'Advance benefits improvement study recommendations.' },
+      { id: 'E5', goal: 'SG3', kpiId: 'KPI-5', quarter: 'Q2', month: 'M6', target: 1, actual: 1, remarks: 'Benefits and salary improvement study submitted to management.', challenges: 'Budget approval timelines.', action: 'Follow up with HR Directorate during Q3 forum.' },
+      { id: 'E6', goal: 'SG2', kpiId: 'KPI-6', quarter: 'Q2', month: 'M5', target: 1, actual: 1, remarks: 'Completed first legal and rights-awareness training session.', challenges: 'Inadequate communication tools.', action: 'Coordinate digital handouts for night-shift staff.' }
+    ];
+
+    let appState = {
+      entries: [],
+      calendarMode: 'gregorian',
+      annualTab: 'overview',
+      theme: 'light'
+    };
+
+    /* ============================================================
+       INITIALIZATION & LOCALSTORAGE
+    ============================================================ */
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = { ...appState, ...parsed };
+        } else {
+          appState.entries = [...DEFAULT_ENTRIES];
+          saveState();
+        }
+      } catch (e) {
+        appState.entries = [...DEFAULT_ENTRIES];
+      }
+      document.documentElement.setAttribute('data-theme', appState.theme || 'light');
+      updateThemeIcon();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        const badge = document.getElementById('storageBadge');
+        if (badge) { badge.textContent = 'Saved'; }
+      } catch (e) {
+        showToast('Could not save to localStorage.');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      populateMonthDropdown();
+      populateKpiDropdown('SG1');
+      renderAll();
+      initHorizontalCardScroll();
+      document.getElementById('printDate').textContent = 'Generated on: ' + new Date().toLocaleDateString('en-US', { dateStyle: 'full' });
+    });
+
+    /* ============================================================
+       HORIZONTAL CARD STRIP SCROLL (BUTTONS, WHEEL & DRAG)
+    ============================================================ */
+    function scrollCardStrip(btn, distance) {
+      const wrapper = btn.closest('.hscroll-wrapper');
+      if (!wrapper) return;
+      const track = wrapper.querySelector('.hscroll-track');
+      if (track) track.scrollBy({ left: distance, behavior: 'smooth' });
+    }
+
+    function initHorizontalCardScroll() {
+      document.querySelectorAll('.hscroll-track').forEach(track => {
+        // Mouse wheel vertical-to-horizontal scroll
+        track.addEventListener('wheel', e => {
+          if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && track.scrollWidth > track.clientWidth) {
+            e.preventDefault();
+            track.scrollLeft += e.deltaY;
+          }
+        }, { passive: false });
+
+        // Click-and-drag horizontal scroll
+        let isDown = false, startX = 0, scrollStart = 0;
+        track.addEventListener('mousedown', e => {
+          isDown = true;
+          startX = e.pageX - track.offsetLeft;
+          scrollStart = track.scrollLeft;
+        });
+        track.addEventListener('mouseleave', () => { isDown = false; });
+        track.addEventListener('mouseup', () => { isDown = false; });
+        track.addEventListener('mousemove', e => {
+          if (!isDown) return;
+          e.preventDefault();
+          const x = e.pageX - track.offsetLeft;
+          track.scrollLeft = scrollStart - (x - startX) * 1.4;
+        });
+      });
+    }
+
+    function renderAll() {
+      renderDashboard();
+      renderAnnualPlan();
+      renderEntriesTable();
+    }
+
+    /* ============================================================
+       NAVIGATION, THEME & SIDEBAR
+    ============================================================ */
+    function switchView(viewId) {
+      document.querySelectorAll('.view-section').forEach(s => {
+        s.classList.remove('active', 'print-target');
+      });
+      const target = document.getElementById('view-' + viewId);
+      if (target) {
+        target.classList.add('active', 'print-target');
+      }
+
+      document.querySelectorAll('#navList button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === viewId);
+      });
+
+      const titles = {
+        'dashboard': ['Performance Summary Dashboard', 'Eka Kotebe Hospital Staff Representative Committee · Addis Ababa, Ethiopia'],
+        'strategic-plan': ['25-Year Strategic Plan (2026–2050)', 'Grounded in Ethiopia\'s Medemer Grand Strategy · Full Document'],
+        'annual-plan': ['2019 EFY Annual Plan (Translated)', 'Staff Representative Committee · Full 12-Section Annual Operational Plan'],
+        'data-entry': ['Performance Data Entry Module', 'Record actual achievements, remarks, and corrective actions'],
+        'export-center': ['Export & Reporting Center', 'Excel (.xls), CSV, PDF Report & JSON Backup/Restore']
+      };
+      document.getElementById('viewHeading').textContent = titles[viewId][0];
+      document.getElementById('viewSubheading').textContent = titles[viewId][1];
+
+      if (window.innerWidth <= 820) {
+        document.getElementById('sidebar').classList.remove('open');
+      }
+    }
+
+    function toggleSidebar() {
+      const sb = document.getElementById('sidebar');
+      const mw = document.getElementById('mainWrapper');
+      if (window.innerWidth <= 820) {
+        sb.classList.toggle('open');
+      } else {
+        sb.classList.toggle('collapsed');
+        mw.classList.toggle('expanded');
+      }
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', appState.theme);
+      updateThemeIcon();
+      saveState();
+    }
+
+    function updateThemeIcon() {
+      const btn = document.getElementById('themeToggle');
+      if (btn) btn.textContent = appState.theme === 'dark' ? '☀️' : '🌙';
+    }
+
+    function handleGlobalSearch(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        document.querySelectorAll('.searchable-item').forEach(el => el.style.display = '');
+        return;
+      }
+      if (!document.getElementById('view-strategic-plan').classList.contains('active')) {
+        switchView('strategic-plan');
+      }
+      document.querySelectorAll('.searchable-item').forEach(el => {
+        el.style.display = el.textContent.toLowerCase().includes(q) ? '' : 'none';
+      });
+    }
+
+    /* ============================================================
+       CALCULATIONS & STATUS HELPERS
+    ============================================================ */
+    function calcPct(actual, target) {
+      if (!target || target === 0) return 0;
+      return Math.min(120, Math.round((Number(actual) / Number(target)) * 100));
+    }
+
+    function getStatusBadge(pct) {
+      if (pct >= 100) return { label: 'Completed', cls: 'badge-emerald' };
+      if (pct >= 80) return { label: 'On Track', cls: 'badge-teal' };
+      if (pct >= 55) return { label: 'At Risk', cls: 'badge-gold' };
+      return { label: 'Delayed', cls: 'badge-rose' };
+    }
+
+    function getLatestForKpi(kpiId) {
+      const matches = appState.entries.filter(e => e.kpiId === kpiId);
+      if (!matches.length) return null;
+      return matches[matches.length - 1];
+    }
+
+    /* ============================================================
+       DASHBOARD RENDERING (KPI CARDS + PURE SVG/CSS CHARTS)
+    ============================================================ */
+    function renderDashboard() {
+      const latestMap = {};
+      ANNUAL_KPIS.forEach(k => {
+        const entry = getLatestForKpi(k.id);
+        latestMap[k.id] = entry ? Number(entry.actual) : k.baseline;
+      });
+
+      const pcts = ANNUAL_KPIS.map(k => calcPct(latestMap[k.id], k.target));
+      const overallPct = Math.round(pcts.reduce((a, b) => a + b, 0) / pcts.length);
+
+      const cardsData = [
+        { label: 'Overall Completion', val: overallPct + '%', meta: 'Across 6 Annual KPIs', icon: '📈', bg: 'var(--accent-primary-soft)', color: 'var(--accent-primary)' },
+        { label: 'Grievance Resolution', val: latestMap['KPI-1'] + '%', meta: '2019 EFY Target: 90%+', icon: '🤝', bg: 'var(--accent-emerald-soft)', color: 'var(--accent-emerald)' },
+        { label: 'Management Forums', val: latestMap['KPI-2'] + ' / 4', meta: 'Quarterly Consultations', icon: '🏛️', bg: 'var(--accent-secondary-soft)', color: 'var(--accent-secondary)' },
+        { label: 'General Assemblies', val: latestMap['KPI-3'] + ' / 2', meta: 'Semi-Annual Meetings', icon: '👥', bg: 'var(--accent-indigo-soft)', color: 'var(--accent-indigo)' },
+        { label: 'Staff Satisfaction', val: latestMap['KPI-4'] + '%', meta: '2019 EFY Target: 85%', icon: '⭐', bg: 'var(--accent-gold-soft)', color: 'var(--accent-gold)' },
+        { label: 'Trainings Completed', val: latestMap['KPI-6'] + ' / 2', meta: 'Legal & Rights Awareness', icon: '🎓', bg: 'var(--accent-primary-soft)', color: 'var(--accent-primary)' }
+      ];
+
+      document.getElementById('dashboardKpiCards').innerHTML = cardsData.map(c => `
+        <div class="card kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">${c.label}</span>
+            <span class="kpi-icon" style="background:${c.bg}; color:${c.color};">${c.icon}</span>
+          </div>
+          <div class="kpi-value">${c.val}</div>
+          <div class="kpi-meta">${c.meta}</div>
+        </div>
+      `).join('');
+
+      // SG1-SG5 Bar Chart
+      const goals = [
+        { id: 'SG1', name: 'SG1: Stabilize the Foundation' },
+        { id: 'SG2', name: 'SG2: Form the Workforce' },
+        { id: 'SG3', name: 'SG3: Produce Shared Welfare & Value' },
+        { id: 'SG4', name: 'SG4: Govern with Excellence' },
+        { id: 'SG5', name: 'SG5: Endure as an Institution' }
+      ];
+
+      document.getElementById('sgProgressBars').innerHTML = goals.map(g => {
+        const gKpis = ANNUAL_KPIS.filter(k => k.goal === g.id);
+        const avg = Math.round(gKpis.reduce((sum, k) => sum + Math.min(100, calcPct(latestMap[k.id], k.target)), 0) / gKpis.length);
+        return `
+          <div class="bar-row">
+            <div class="bar-row-top">
+              <span>${g.name}</span>
+              <span style="color:var(--accent-primary);">${avg}%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${avg}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Overall Radial SVG
+      const r = 56, circ = 2 * Math.PI * r;
+      const offset = circ - (Math.min(100, overallPct) / 100) * circ;
+      document.getElementById('overallRadialChart').innerHTML = `
+        <svg width="144" height="144" viewBox="0 0 144 144">
+          <circle cx="72" cy="72" r="${r}" fill="none" stroke="var(--bg-subtle)" stroke-width="14" />
+          <circle cx="72" cy="72" r="${r}" fill="none" stroke="var(--accent-primary)" stroke-width="14"
+            stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${offset}"
+            transform="rotate(-90 72 72)" />
+          <text x="72" y="68" text-anchor="middle" font-size="24" font-weight="800" fill="var(--text-primary)">${overallPct}%</text>
+          <text x="72" y="88" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text-muted)">Overall</text>
+        </svg>
+      `;
+
+      // Quarterly Bars
+      const quarters = ['Q1', 'Q2', 'Q3', 'Q4'];
+      const qVals = quarters.map((q, idx) => {
+        const entries = appState.entries.filter(e => e.quarter === q);
+        if (entries.length) {
+          return Math.round(entries.reduce((s, e) => s + Math.min(100, calcPct(e.actual, e.target)), 0) / entries.length);
+        }
+        return [82, 86, 62, 48][idx];
+      });
+
+      document.getElementById('quarterlyBarChart').innerHTML = quarters.map((q, i) => `
+        <div class="bar-row" style="margin-bottom:10px;">
+          <div class="bar-row-top"><span>${q} Performance</span><span>${qVals[i]}%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width:${qVals[i]}%"></div></div>
+        </div>
+      `).join('');
+
+      renderMonthlyTrendSvg();
+    }
+
+    function setCalendarMode(mode) {
+      appState.calendarMode = mode;
+      document.getElementById('calGregorian').classList.toggle('active', mode === 'gregorian');
+      document.getElementById('calEthiopian').classList.toggle('active', mode === 'ethiopian');
+      renderMonthlyTrendSvg();
+      saveState();
+    }
+
+    function renderMonthlyTrendSvg() {
+      const labels = MONTHLY_MILESTONES.map(m => appState.calendarMode === 'gregorian' ? m.g : m.e);
+      const data = labels.map((_, i) => {
+        const mKey = 'M' + (i + 1);
+        const mEntries = appState.entries.filter(e => e.month === mKey);
+        if (mEntries.length) {
+          return Math.min(100, Math.round(mEntries.reduce((s, e) => s + calcPct(e.actual, e.target), 0) / mEntries.length));
+        }
+        return 58 + ((i * 7) % 35);
+      });
+
+      const w = 780, h = 210, pad = 34;
+      const stepX = (w - pad * 2) / (data.length - 1);
+      const pts = data.map((v, i) => {
+        const x = pad + i * stepX;
+        const y = h - pad - ((v / 100) * (h - pad * 2));
+        return `${x},${y}`;
+      }).join(' ');
+
+      const dots = data.map((v, i) => {
+        const x = pad + i * stepX;
+        const y = h - pad - ((v / 100) * (h - pad * 2));
+        return `
+          <circle cx="${x}" cy="${y}" r="4.5" fill="var(--accent-primary)" stroke="#fff" stroke-width="1.5" />
+          <text x="${x}" y="${y - 10}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-secondary)">${v}%</text>
+          <text x="${x}" y="${h - 10}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text-muted)">${labels[i]}</text>
+        `;
+      }).join('');
+
+      document.getElementById('monthlyTrendSvg').innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" style="width:100%; min-width:560px; height:auto;">
+          <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="var(--border-subtle)" stroke-width="1.5"/>
+          <polyline fill="none" stroke="var(--accent-primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />
+          ${dots}
+        </svg>
+      `;
+    }
+
+    /* ============================================================
+       2019 EFY ANNUAL PLAN VIEW (12 SECTIONS WITH INTERACTIVE TABS)
+    ============================================================ */
+    function setAnnualTab(tab, btn) {
+      appState.annualTab = tab;
+      btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderAnnualPlan();
+    }
+
+    function renderAnnualPlan() {
+      const container = document.getElementById('annualPlanContainer');
+      const tab = appState.annualTab;
+
+      if (tab === 'overview') {
+        container.innerHTML = `
+          <div class="sp-block">
+            <h3>1. Introduction &amp; Situational Analysis</h3>
+            <p><strong>1.1 Executive Summary:</strong> Prepared to strengthen relations between staff and management, protect employee rights and benefits, and create a conducive, productive workplace. Developed as a practical guide by evaluating past performance, internal/external conditions, and potential risks.</p>
+            <div class="grid grid-2" style="margin-top:14px;">
+              <div class="promise-item">
+                <strong>1.2 Mission</strong>
+                <span>Protect staff rights and benefits, create a fair and transparent working environment, and build a civilized platform for consultation and collaboration between employees and senior leadership.</span>
+              </div>
+              <div class="promise-item">
+                <strong>1.3 Vision</strong>
+                <span>To see an institutional environment where staff rights are respected, rights and duties are balanced, and productivity thrives.</span>
+              </div>
+            </div>
+            <h4>1.4 Core Values</h4>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:6px;">
+              <span class="badge badge-teal">Fairness</span>
+              <span class="badge badge-blue">Transparency &amp; Accountability</span>
+              <span class="badge badge-gold">Inclusivity</span>
+              <span class="badge badge-emerald">Respect &amp; Collaboration</span>
+            </div>
+          </div>
+
+          <div class="sp-block">
+            <h3>2. Macro &amp; Internal/External Environmental Analysis</h3>
+            <h4>2.1 PESTEL Analysis</h4>
+            <div class="grid grid-3" style="margin-top:10px;">
+              <div class="promise-item"><span class="badge badge-teal" style="margin-bottom:6px;">Political</span><span>Impact of labor laws and government policy reforms on staff conditions.</span></div>
+              <div class="promise-item"><span class="badge badge-gold" style="margin-bottom:6px;">Economic</span><span>Pressure of rising cost of living and inflation on staff economic capacity.</span></div>
+              <div class="promise-item"><span class="badge badge-indigo" style="margin-bottom:6px;">Social</span><span>Workforce competitiveness, social security, and workplace mental/psychosocial health.</span></div>
+              <div class="promise-item"><span class="badge badge-blue" style="margin-bottom:6px;">Technological</span><span>Using digital information exchange tools to accelerate information flow and communication.</span></div>
+              <div class="promise-item"><span class="badge badge-emerald" style="margin-bottom:6px;">Environmental</span><span>Ensuring a comfortable, healthy, and hazard-free workplace environment.</span></div>
+              <div class="promise-item"><span class="badge badge-rose" style="margin-bottom:6px;">Legal</span><span>Compliance with domestic labor laws, institutional directives, and collective agreement provisions.</span></div>
+            </div>
+
+            <h4>2.2 SWOT Analysis</h4>
+            <div class="grid grid-2" style="margin-top:10px;">
+              <div class="promise-item"><strong>Strengths (Internal)</strong><span>Commitment of committee members and high trust from staff.</span></div>
+              <div class="promise-item"><strong>Weaknesses (Internal)</strong><span>Budget and resource shortages, information/data gaps.</span></div>
+              <div class="promise-item"><strong>Opportunities (External)</strong><span>Management's goodwill/readiness to dialogue and legal support frameworks.</span></div>
+              <div class="promise-item"><strong>Threats (External)</strong><span>General economic instability and rapid policy/directive changes.</span></div>
+            </div>
+          </div>
+
+          <div class="sp-block">
+            <h3>3. 2018 EFY Fiscal Year Performance Review</h3>
+            <div class="grid grid-2" style="margin-top:10px;">
+              <div class="promise-item">
+                <span class="badge badge-emerald" style="margin-bottom:6px;">3.1 Key Achievements</span>
+                <span>Registered staff grievances and ensured <strong>80%</strong> received responses from management; held quarterly dialogues with staff.</span>
+              </div>
+              <div class="promise-item">
+                <span class="badge badge-rose" style="margin-bottom:6px;">3.2 Major Bottlenecks</span>
+                <span>Delays in grievance responses; insufficient allocated budget and shortage of meeting spaces.</span>
+              </div>
+            </div>
+          </div>`;
+      } else if (tab === 'strategy') {
+        container.innerHTML = `
+          <div class="sp-block">
+            <h3>4. Strategic Focus Areas &amp; Objectives</h3>
+            <div class="grid grid-2" style="margin-top:10px;">
+              <div class="promise-item">
+                <span class="badge badge-teal" style="margin-bottom:6px;">Focus Area 1</span>
+                <strong>Protecting Staff Rights &amp; Benefits</strong>
+                <span>• <strong>SO 1.1:</strong> Make the grievance resolution system fast and fair.<br/>• <strong>SO 1.2:</strong> Submit studies/proposals for benefits and salary improvements.</span>
+              </div>
+              <div class="promise-item">
+                <span class="badge badge-blue" style="margin-bottom:6px;">Focus Area 2</span>
+                <strong>Institutional Communication &amp; Capacity Building</strong>
+                <span>• <strong>SO 2.1:</strong> Regularize transparent consultation forums between staff and management.<br/>• <strong>SO 2.2:</strong> Provide legal and rights-awareness training for the committee and staff.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sp-block">
+            <h3>5. Stakeholder Mapping</h3>
+            <div class="table-wrap" style="margin-top:10px;">
+              <table>
+                <thead>
+                  <tr><th>Category</th><th>Stakeholder</th><th>Desire</th><th>Committee Strategy</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="badge badge-rose">5.1 High Power / High Interest<br/>(Manage Closely)</span></td>
+                    <td><strong>Institutional Leadership / Management</strong></td>
+                    <td>Stable, productive, law-abiding work environment.</td>
+                    <td>Close dialogue, honoring joint agreements, careful follow-up of grievance resolutions.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge badge-rose">5.1 High Power / High Interest<br/>(Manage Closely)</span></td>
+                    <td><strong>Hospital Staff</strong></td>
+                    <td>Protected rights, fair growth, conducive work environment, appropriate benefits.</td>
+                    <td>Transparent information sharing, listening to petitions, proper representation of needs.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge badge-gold">5.2 High Power / Low Interest<br/>(Keep Satisfied)</span></td>
+                    <td><strong>Human Resource (HR) Directorate</strong></td>
+                    <td>Operating strictly in accordance with laws and directives.</td>
+                    <td>Regular communication and establishing streamlined workflows.</td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge badge-blue">5.3 Low Power / Low Interest<br/>(Monitor - Minimum Effort)</span></td>
+                    <td><strong>External Partners / Associations</strong></td>
+                    <td>Accessing information and knowing legal frameworks are respected.</td>
+                    <td>Providing regular updates and monitoring conditions.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="sp-block">
+            <h3>6. Strategic Map (Balanced Scorecard Perspectives)</h3>
+            <div class="grid grid-2" style="margin-top:10px;">
+              <div class="promise-item"><span class="badge badge-indigo" style="margin-bottom:6px;">6.1 Learning &amp; Growth</span><strong>Enhance Capacity</strong><span>Enhance negotiation and legal knowledge capacity of committee members (facilitate training opportunities).</span></div>
+              <div class="promise-item"><span class="badge badge-blue" style="margin-bottom:6px;">6.2 Internal Business Process</span><strong>Modernize Systems</strong><span>Modernize grievance handling and record-keeping systems (digital or transparent log tracking).</span></div>
+              <div class="promise-item"><span class="badge badge-emerald" style="margin-bottom:6px;">6.3 Customer / Stakeholder</span><strong>Increase Staff Satisfaction</strong><span>Timely responses to inquiries and a stable, supportive work environment.</span></div>
+              <div class="promise-item"><span class="badge badge-gold" style="margin-bottom:6px;">6.4 Financial Perspective</span><strong>Budget Efficiency</strong><span>Improve budget utilization efficiency (proper use of committee operational budget and growing savings).</span></div>
+            </div>
+          </div>`;
+      } else if (tab === 'kpis') {
+        container.innerHTML = `
+          <div class="sp-block">
+            <h3>7. 2019 EFY Key Performance Indicators (KPIs)</h3>
+            <div class="grid grid-4" style="margin-top:10px; margin-bottom:16px;">
+              <div class="promise-item"><strong>Grievance Resolution</strong><span style="font-size:20px; font-weight:800; color:var(--accent-primary);">≥ 90%</span><span>Resolution rate</span></div>
+              <div class="promise-item"><strong>Management Forums</strong><span style="font-size:20px; font-weight:800; color:var(--accent-secondary);">4 / Year</span><span>Quarterly consultations</span></div>
+              <div class="promise-item"><strong>General Assemblies</strong><span style="font-size:20px; font-weight:800; color:var(--accent-indigo);">2 / Year</span><span>Semi-annual meetings</span></div>
+              <div class="promise-item"><strong>Staff Satisfaction</strong><span style="font-size:20px; font-weight:800; color:var(--accent-emerald);">85%</span><span>Annual target rate</span></div>
+            </div>
+          </div>
+
+          <div class="sp-block">
+            <h3>8. Detailed Action Plan</h3>
+            <div class="table-wrap" style="margin-top:10px;">
+              <table>
+                <thead>
+                  <tr><th>#</th><th>Activity Description</th><th>Indicator / Unit</th><th>Planned Target</th><th>Responsible Body</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1</td><td>Receive and investigate staff grievances</td><td>Number of grievances</td><td>Routine / Ongoing</td><td>Grievance Hearing Committee</td></tr>
+                  <tr><td>2</td><td>Conduct regular discussions with management</td><td>Number of meetings</td><td>4 (Quarterly)</td><td>Committee Chair / Members</td></tr>
+                  <tr><td>3</td><td>Hold staff general assemblies</td><td>Number of meetings</td><td>2 (Semi-annually)</td><td>Full Committee</td></tr>
+                  <tr><td>4</td><td>Submit benefits improvement study</td><td>Study document</td><td>1</td><td>Research Sub-committee</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>`;
+      } else if (tab === 'risks') {
+        container.innerHTML = `
+          <div class="sp-block">
+            <h3>9. Risk Management Plan</h3>
+            <div class="table-wrap" style="margin-top:10px;">
+              <table>
+                <thead>
+                  <tr><th>Category</th><th>Risk Description</th><th>Risk Level</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>9.1 Technical Risk</td><td>Loss or disorganization of data and grievance records</td><td><span class="badge badge-gold">Low / Medium</span></td></tr>
+                  <tr><td>9.1 Technical Risk</td><td>Inadequate communication tools</td><td><span class="badge badge-emerald">Low</span></td></tr>
+                  <tr><td>9.2 Operational Risk</td><td>Failure to reach consensus during management discussions</td><td><span class="badge badge-rose">High</span></td></tr>
+                  <tr><td>9.2 Operational Risk</td><td>Low staff participation in meetings</td><td><span class="badge badge-gold">Medium</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="sp-block">
+            <h3>10. Monitoring &amp; Evaluation Framework</h3>
+            <ul>
+              <li>Monthly internal committee meetings; quarterly performance reports.</li>
+              <li>Register all grievances and inquiries in writing and track responses.</li>
+              <li>Track count and quality of resolved grievances, and positive changes recorded in directives/policies.</li>
+            </ul>
+          </div>
+
+          <div class="sp-block">
+            <h3>11. Corrective Actions</h3>
+            <ul>
+              <li>Review and refine the plan quarterly.</li>
+              <li>Conduct experience-sharing / benchmarking visits with other institutions.</li>
+            </ul>
+          </div>`;
+      } else if (tab === 'physical') {
+        container.innerHTML = `
+          <div class="sp-block">
+            <h3>12. 2019 EFY Physical Action Plan (Quarterly Breakdown)</h3>
+            <div class="table-wrap" style="margin-top:10px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Major Activities</th>
+                    <th>KPI</th>
+                    <th>Annual Target</th>
+                    <th>Q1</th>
+                    <th>Q2</th>
+                    <th>Q3</th>
+                    <th>Q4</th>
+                    <th>Owner / Responsible Unit</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Grievance Resolution</strong></td>
+                    <td>Resolved grievances (%)</td>
+                    <td><strong>90%</strong></td>
+                    <td>90%</td><td>90%</td><td>90%</td><td>90%</td>
+                    <td>Grievance Hearing Committee</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Management Consultations</strong></td>
+                    <td>Number of meetings</td>
+                    <td><strong>4</strong></td>
+                    <td>1</td><td>1</td><td>1</td><td>1</td>
+                    <td>Chair / Representative Committee</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Staff General Assemblies</strong></td>
+                    <td>Number of meetings</td>
+                    <td><strong>2</strong></td>
+                    <td>-</td><td>1</td><td>-</td><td>1</td>
+                    <td>Full Committee</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Benefits Improvement Study</strong></td>
+                    <td>Completed document</td>
+                    <td><strong>1</strong></td>
+                    <td>-</td><td>1</td><td>-</td><td>-</td>
+                    <td>Research Sub-committee</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Awareness &amp; Capacity Building</strong></td>
+                    <td>Number of trainings</td>
+                    <td><strong>2</strong></td>
+                    <td>-</td><td>1</td><td>-</td><td>1</td>
+                    <td>Communication Unit</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>`;
+      } else {
+        container.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Month</th><th>Gregorian / Ethiopian</th><th>Operational Milestone &amp; Focus Area</th><th>Linked KPIs</th></tr>
+              </thead>
+              <tbody>
+                ${MONTHLY_MILESTONES.map(m => `<tr>
+                  <td><strong>M${m.m}</strong></td>
+                  <td>${m.g} / ${m.e}</td>
+                  <td>${m.focus}</td>
+                  <td><span class="badge badge-indigo">${m.kpi}</span></td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>`;
+      }
+    }
+
+    /* ============================================================
+       DATA ENTRY MODULE
+    ============================================================ */
+    function populateMonthDropdown() {
+      const sel = document.getElementById('entryMonth');
+      sel.innerHTML = MONTHLY_MILESTONES.map(m => `<option value="M${m.m}">M${m.m} (${m.g} / ${m.e})</option>`).join('');
+    }
+
+    function populateKpiDropdown(goal) {
+      const sel = document.getElementById('entryKpi');
+      const items = ANNUAL_KPIS.filter(k => k.goal === goal);
+      sel.innerHTML = items.map(k => `<option value="${k.id}">${k.id}: ${k.name} (${k.unit})</option>`).join('');
+      if (items.length) autofillTarget(items[0].id);
+    }
+
+    function autofillTarget(kpiId) {
+      const k = ANNUAL_KPIS.find(x => x.id === kpiId);
+      if (k) {
+        document.getElementById('entryTarget').value = k.target;
+        previewAchievement();
+      }
+    }
+
+    function previewAchievement() {
+      const t = parseFloat(document.getElementById('entryTarget').value) || 0;
+      const a = parseFloat(document.getElementById('entryActual').value) || 0;
+      const pct = calcPct(a, t);
+      const st = getStatusBadge(pct);
+      document.getElementById('previewPct').textContent = pct + '%';
+      const badge = document.getElementById('previewStatusBadge');
+      badge.className = 'badge ' + st.cls;
+      badge.textContent = st.label;
+    }
+
+    function savePerformanceEntry(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editEntryId').value;
+      const entry = {
+        id: editId || 'E' + Date.now(),
+        goal: document.getElementById('entryGoal').value,
+        kpiId: document.getElementById('entryKpi').value,
+        quarter: document.getElementById('entryQuarter').value,
+        month: document.getElementById('entryMonth').value,
+        target: parseFloat(document.getElementById('entryTarget').value),
+        actual: parseFloat(document.getElementById('entryActual').value),
+        remarks: document.getElementById('entryRemarks').value.trim(),
+        challenges: document.getElementById('entryChallenges').value.trim(),
+        action: document.getElementById('entryAction').value.trim()
+      };
+
+      if (editId) {
+        const idx = appState.entries.findIndex(x => x.id === editId);
+        if (idx >= 0) appState.entries[idx] = entry;
+        showToast('Performance entry updated successfully.');
+      } else {
+        appState.entries.push(entry);
+        showToast('Performance entry saved to localStorage.');
+      }
+
+      saveState();
+      resetEntryForm();
+      renderAll();
+    }
+
+    function editEntry(id) {
+      const entry = appState.entries.find(x => x.id === id);
+      if (!entry) return;
+      document.getElementById('editEntryId').value = entry.id;
+      document.getElementById('entryGoal').value = entry.goal;
+      populateKpiDropdown(entry.goal);
+      document.getElementById('entryKpi').value = entry.kpiId;
+      document.getElementById('entryQuarter').value = entry.quarter;
+      document.getElementById('entryMonth').value = entry.month;
+      document.getElementById('entryTarget').value = entry.target;
+      document.getElementById('entryActual').value = entry.actual;
+      document.getElementById('entryRemarks').value = entry.remarks || '';
+      document.getElementById('entryChallenges').value = entry.challenges || '';
+      document.getElementById('entryAction').value = entry.action || '';
+      document.getElementById('entryFormTitle').textContent = 'Edit Performance Entry';
+      document.getElementById('cancelEditBtn').style.display = 'inline-flex';
+      previewAchievement();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function deleteEntry(id) {
+      appState.entries = appState.entries.filter(x => x.id !== id);
+      saveState();
+      renderAll();
+      showToast('Entry deleted.');
+    }
+
+    function resetEntryForm() {
+      document.getElementById('performanceForm').reset();
+      document.getElementById('editEntryId').value = '';
+      document.getElementById('entryFormTitle').textContent = 'Log Performance Data Entry';
+      document.getElementById('cancelEditBtn').style.display = 'none';
+      populateKpiDropdown('SG1');
+    }
+
+    function renderEntriesTable() {
+      const body = document.getElementById('entriesTableBody');
+      document.getElementById('entryCountBadge').textContent = appState.entries.length + ' Entries';
+      if (!appState.entries.length) {
+        body.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--text-muted);">No entries logged yet.</td></tr>';
+        return;
+      }
+      body.innerHTML = appState.entries.slice().reverse().map(en => {
+        const kpi = ANNUAL_KPIS.find(k => k.id === en.kpiId) || { name: en.kpiId, unit: '' };
+        const pct = calcPct(en.actual, en.target);
+        const st = getStatusBadge(pct);
+        return `<tr>
+          <td><strong>${en.quarter}</strong> · ${en.month}</td>
+          <td><span class="badge badge-teal">${en.goal}</span></td>
+          <td>${kpi.name}</td>
+          <td><strong>${en.actual}</strong> / ${en.target} ${kpi.unit}</td>
+          <td>${pct}%</td>
+          <td><span class="badge ${st.cls}">${st.label}</span></td>
+          <td style="max-width:240px; font-size:12px;">${en.remarks || '-'}<br/><span style="color:var(--text-muted);">Action: ${en.action || '-'}</span></td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-sm" onclick="editEntry('${en.id}')">Edit</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteEntry('${en.id}')">Del</button>
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    /* ============================================================
+       EXPORT: EXCEL (.XLS), CSV, PDF (PRINT) & JSON BACKUP
+    ============================================================ */
+    function exportToExcel() {
+      let html = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel">
+        <head><meta charset="utf-8"/></head><body>
+        <h2>Eka Kotebe Hospital — Staff Representative Committee</h2>
+        <p>25-Year Strategic Plan (2026–2050) & Annual Operational Plan Performance Report</p>
+        <h3>1. Annual Operational Plan Summary</h3>
+        <table border="1">
+          <tr><th>Goal</th><th>KPI</th><th>Unit</th><th>Baseline</th><th>Annual Target</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th></tr>
+          ${ANNUAL_KPIS.map(k => `<tr><td>${k.goal}</td><td>${k.name}</td><td>${k.unit}</td><td>${k.baseline}</td><td>${k.target}</td><td>${k.q[0]}</td><td>${k.q[1]}</td><td>${k.q[2]}</td><td>${k.q[3]}</td></tr>`).join('')}
+        </table>
+        <br/><h3>2. Logged Performance Data Entries</h3>
+        <table border="1">
+          <tr><th>Quarter</th><th>Month</th><th>Goal</th><th>KPI ID</th><th>Target</th><th>Actual</th><th>% Achieved</th><th>Remarks</th><th>Challenges</th><th>Corrective Action</th></tr>
+          ${appState.entries.map(e => `<tr><td>${e.quarter}</td><td>${e.month}</td><td>${e.goal}</td><td>${e.kpiId}</td><td>${e.target}</td><td>${e.actual}</td><td>${calcPct(e.actual, e.target)}%</td><td>${e.remarks}</td><td>${e.challenges}</td><td>${e.action}</td></tr>`).join('')}
+        </table>
+        <p>Footnote: Solomon Abebe (MD, MPH/RH)</p>
+        </body></html>`;
+      const blob = new Blob([html], { type: 'application/vnd.ms-excel' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'EKH_Strategic_Plan_Performance_Report.xls';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Excel (.xls) report downloaded.');
+    }
+
+    function exportToCSV() {
+      const headers = ['Quarter', 'Month', 'Goal', 'KPI_ID', 'Target', 'Actual', 'Achievement_%', 'Remarks', 'Challenges', 'Corrective_Action'];
+      const rows = appState.entries.map(e => [
+        e.quarter, e.month, e.goal, e.kpiId, e.target, e.actual, calcPct(e.actual, e.target),
+        `"${(e.remarks || '').replace(/"/g, '""')}"`,
+        `"${(e.challenges || '').replace(/"/g, '""')}"`,
+        `"${(e.action || '').replace(/"/g, '""')}"`
+      ].join(','));
+      const csv = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'EKH_Performance_Entries.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('CSV report downloaded.');
+    }
+
+    function printPDFReport() {
+      window.print();
+    }
+
+    function exportJSONBackup() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'EKH_Strategic_Suite_Backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('JSON backup exported.');
+    }
+
+    function importJSONBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed.entries)) {
+            appState = { ...appState, ...parsed };
+            saveState();
+            renderAll();
+            showToast('Backup restored successfully.');
+          }
+        } catch (err) {
+          showToast('Invalid JSON backup file.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetDemoData() {
+      appState.entries = [...DEFAULT_ENTRIES];
+      saveState();
+      renderAll();
+      showToast('Reset to default sample data.');
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toastContainer');
+      const t = document.createElement('div');
+      t.className = 'toast';
+      t.textContent = msg;
+      container.appendChild(t);
+      setTimeout(() => t.remove(), 3200);
+    }
+  </script>
+</body>
+</html>
